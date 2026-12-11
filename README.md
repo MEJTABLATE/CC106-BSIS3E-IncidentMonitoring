@@ -10,10 +10,10 @@ It provides a centralized and organized platform for recording and reviewing inc
 
 ## Developers
 
-- Mary Eligah Jezebel B. Tablate - Project Lead & Full-Stack Developer
-- Marian May V. Mamansag - UI/Frontend Developer
+- Mary Eligah Jezebel B. Tablate - UI/Frontend Developer
+- Marian May V. Mamansag - Project Lead & Full-Stack Developer
 - Ritzelle V. Buizon - Database Designer & Backend Developer
-- Nicole D. Soriao - Quality Assurance Tester & Documentation
+- Nicole Mae D. Soriao - Quality Assurance Tester & Documentation
 
 **Course:** CC106 | **Program/Year/Block:** BSIS 3E
 
