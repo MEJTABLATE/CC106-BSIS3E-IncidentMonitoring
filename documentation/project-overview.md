@@ -4,10 +4,9 @@
 
 ### 1. Project Description
 
-The Incident Monitoring System is a web-based application that helps Barangays report, track, and manage incidents through the Municipal Disaster Risk Reduction and Management Office (MDRRMO).
+The Incident Monitoring System is a web-based platform that enables Barangays to report and monitor incidents in coordination with the Municipal Disaster Risk Reduction and Management Office (MDRRMO).
 
-It serves as a shared platform where authorized Barangay employees can submit incident reports. The MDRRMO administrators can then check the submitted reports, monitor the progress of responses, and update the status of each incident.
-
+Authorized Barangay employees can submit incident reports through the system. MDRRMO administrators can review these reports, track response progress, and update each incident’s status.
 
 
 ### 2. Project Objectives
@@ -99,4 +98,4 @@ These tables are connected through database relationships and foreign keys to ke
 
 ### 8. Expected Outcome
 
-The expected result of the project is a system that makes incident reporting and monitoring more organized and easier to manage. It will help Barangays and the MDRRMO communicate through one platform, track the progress of reported incidents, and keep records of all updates and activities.
+The project is expected to provide a more organized and efficient way to report and monitor incidents. By connecting Barangays and the MDRRMO through a shared platform, the system will make it easier to follow incident progress and maintain a record of updates and related activities.

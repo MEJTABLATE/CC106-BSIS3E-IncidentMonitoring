@@ -2,188 +2,238 @@
 
 **A Centralized Incident Monitoring System for Barangays and MDRRMO**
 
-## Project Information
+## Project Description
 
-**Project Title:** Incident Monitoring System  
-**Course:** CC106  
-**Program/Year/Block:** BSIS 3E
+The Incident Monitoring System is a web-based application designed to help the Municipal Disaster Risk Reduction and Management Office (MDRRMO) and Barangay personnel report, monitor, and track incidents.
 
-### Developers
+It provides a centralized and organized platform for recording and reviewing incidents reported by Barangays. Barangay staff can submit reports and check their progress, while MDRRMO administrators can review submissions, update incident statuses, and oversee records from all Barangays.
 
-- Mary Eligah Jezebel B. Tablate
-- Marian May V. Mamansag
-- Ritzelle V. Buizon
-- Nicole D. Soriao
+## Developers
 
+- Mary Eligah Jezebel B. Tablate - Project Lead & Full-Stack Developer
+- Marian May V. Mamansag - UI/Frontend Developer
+- Ritzelle V. Buizon - Database Designer & Backend Developer
+- Nicole D. Soriao - Quality Assurance Tester & Documentation
 
-### Project Description
+**Course:** CC106 | **Program/Year/Block:** BSIS 3E
 
-The Incident Monitoring System is a web-based application designed to support incident reporting, monitoring, and status tracking for the Municipal Disaster Risk Reduction and Management Office (MDRRMO) and Barangay personnel.
+## Features
 
-The system allows Barangay staff to submit and monitor incident reports while MDRRMO administrators can review reports, update incident statuses, and monitor incident records across Barangays.
-
-
-## User Roles
-
-### 1. MDRRMO Administrator
-- View and manage incident reports from all barangays.
-- Review incident details.
-- Verify reported incidents.
-- Update incident response statuses following the required workflow.
-- Record remarks and maintain incident activity history.
-
-### 2. Barangay Employee
-- Access the employee dashboard.
-- Submit incident reports for their assigned Barangay.
-- View and monitor only incident reports belonging to their assigned Barangay.
-- Edit or soft-delete eligible reports while their status is still "Reported".
+- Secure user authentication and role-based access to protected pages.
+- Incident reports can be created, viewed, updated, and deleted according to the user’s role and the incident’s status.
+- Separate access for MDRRMO administrators and Barangay employees.
+- Access to incident reports is limited by Barangay.
+- Incidents are categorized by severity: Low, Medium, High, or Critical.
+- Incident statuses follow a defined workflow: Reported, Verified, Responding, Resolved, and Closed.
+- Each incident’s update history records its previous and current status, remarks, responsible user, and timestamp.
+- Dedicated dashboards are available for administrators - and Barangay employees.
+- Incidents can be monitored and their statuses tracked.
+- Soft deletion helps retain historical incident records.
 
 
-## Main Features
+## Requirements
 
-- Role-based authentication and access control.
-- Barangay and employee management.
-- Incident reporting and monitoring.
-- Incident severity classification.
-- Barangay-based data access restrictions.
-- Sequential incident status workflow.
-- Incident update history and remarks.
-- Soft deletion of incident records to preserve historical data.
-- Database relationships and validation.
+- PHP 8.3 or newer, subject to `composer.json` requirements.
+- Composer 2.
+- MariaDB 10.11.16 or MySQL.
+- Node.js and npm compatible with `package.json` for frontend asset compilation.
+- Git.
+- Laravel Herd (optional) or another compatible PHP environment.
+- A web browser.
 
 
-## Incident Status Workflow
+## Local Installation
 
-The system follows this sequence:
+### 1. Clone the repository
 
-1. Reported
-2. Verified
-3. Responding
-4. Resolved
-5. Closed
+```bash
+git clone https://github.com/MEJTABLATE/CC106-BSIS3E-IncidentMonitoring.git
+cd CC106-BSIS3E-IncidentMonitoring
+```
 
-Each status transition is recorded with the responsible user, previous status, new status, remarks, and timestamp.
+### 2. Install PHP dependencies
+
+```bash
+composer install
+```
+**Note:** Before installing type **cd auth-system** to appear it inside auth-system
+
+### 3. Create the environment configuration
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Windows Command Prompt:**
+
+```cmd
+copy .env.example .env
+```
+
+**macOS/Linux:**
+
+```bash
+cp .env.example .env
+```
+
+### 4. Generate the application key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Configure the database
+
+Start your local MariaDB or MySQL database service.
+
+Create an empty database named:
+
+```text
+incident_monitoring_db
+```
+
+Edit the `.env` file and configure the following values:
+
+```env
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=incident_monitoring_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Use the database username, password, and port configured in your local environment. The blank password above is only an example for a local development setup.
+
+### 6. Initialize the database
+
+Run the database migrations:
+
+```bash
+php artisan migrate
+```
+
+Then run the database seeders:
+
+```bash
+php artisan db:seed
+```
+
+The migrations create the required database tables, including the Barangays, users, incidents, and incident updates tables.
+
+The database seeder creates the initial demonstration Barangay and demonstration user accounts for the MDRRMO Administrator and Barangay Employee roles.
+
+Run the migrations before running the seeders.
+
+### 7. Install frontend dependencies and build assets
+The project uses npm and Vite for frontend asset compilation.
+
+```bash
+npm install
+npm run build
+```
+
+For frontend development, run:
+
+```bash
+npm run dev
+```
+
+Keep the development command running in a separate terminal while developing.
+
+### 8. Run the application
+
+```bash
+php artisan serve
+```
+
+Open the following URL in your browser:
+
+http://127.0.0.1:8000
+
+Keep the Laravel development server running while using the application.
+
+Alternatively, Laravel Herd may be used with its assigned local project URL.
 
 
-## Technologies Used
+## Test Accounts
 
-- **Backend:** Laravel 13
-- **Programming Language:** PHP 8.3
-- **Database:** MariaDB 10.11.16
-- **Frontend:** HTML, CSS, Blade Templates
-- **Dependency Management:** Composer
-- **Development Environment:** Visual Studio Code
-
-
-## Project Requirements
-
-- PHP 8.3 or compatible version required by the project dependencies
-- Composer
-- MariaDB or MySQL
-- Web browser
-
-
-## Installation and Setup
-
-### Prerequisites
-
-- PHP 8.3 or compatible version required by the project dependencies
-- Composer
-- MariaDB or MySQL
-- Node.js and npm (if frontend assets need to be compiled)
-
-### Installation Steps
-
-1. Clone or copy the project folder.
-
-2. Open a terminal inside the project directory.
-
-3. Install the PHP dependencies:
-
-   ```bash
-   composer install
-   ```
-
-4. Create the environment configuration file:
-
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-
-5. Generate the application key:
-
-   ```bash
-   php artisan key:generate
-   ```
-
-6. Create a database named `incident_monitoring_db` in MariaDB or MySQL.
-
-7. Configure the database connection in the `.env` file using your local database credentials.
-
-8. Run the database migrations:
-
-   ```bash
-   php artisan migrate
-   ```
-
-9. Run the database seeder to create the initial demonstration Barangay and user accounts:
-
-    ```bash
-    php artisan db:seed
-    ```
-
-10. Start the Laravel development server:
-
-    ```bash
-    php artisan serve
-    ```
-**Important:** Make sure your MariaDB or MySQL server is running before starting the application. The database configured in `.env` must already exist, and the migrations and seeders must have been completed. 
-
-11. Open the local application URL displayed in the terminal, usually:
-
-    `http://127.0.0.1:8000`
-
-**Note:** Database migrations create the required database tables. The database seeder (`php artisan db:seed`) creates the demonstration Barangay record and the initial MDRRMO Administrator and Barangay Employee accounts. Incident reports must be created separately through the application. For a fresh installation, run the migrations first, followed by the database seeder. Do not use real personal or confidential incident information in demonstration environments.
-
-
-### Demonstration Accounts
-
-The database seeder creates the following demonstration accounts:
+The included database seeder creates demonstration accounts for the following roles:
 
 - **MDRRMO Administrator:** `admin@example.com`
 - **Barangay Employee:** `barangay@example.com`
 
-The demonstration passwords are defined in `DemoUserSeeder.php`. For security reasons, passwords are not published in this README.
+The demonstration passwords are configured in `database/seeders/DemoUserSeeder.php`. They are not published in this README.
 
-These accounts are intended for testing and demonstration purposes only. Change the default passwords and use secure credentials before deploying the application in a production environment.
-
-
-## Project Documentation
-
-Additional project documentation is available in the `documentation` folder:
-
-- `project-overview.md` – System description, objectives, roles, and features.
-- `erd.md` – Entity Relationship Diagram.
-- `field-dictionary.md` – Database tables and field descriptions.
-- `test-matrix.md` – Functional and system testing results.
-- `screenshots/` – Screenshots documenting system functionality and database verification.
+For local testing, check the seeder for the configured credentials. These accounts are intended for demonstration and evaluation purposes. Change default credentials before any production deployment.
 
 
+## Screenshots
 
-## Data Privacy and Management
+The following screenshots are included in the `documentation/screenshots/` folder:
 
-### Data Privacy
-The system implements role-based access control and Barangay-based data restrictions to help prevent unauthorized access to incident reports. Users can only access information permitted by their assigned roles and permissions.
+- `01-admin-dashboard.png` — Administrator dashboard.
+- `02-employee-dashboard.png` — Barangay employee dashboard.
+- `03-employee-incident-list.png` — Employee incident reports.
+- `04-employee-create-incident.png` — Incident report creation.
+- `05-admin-all-incidents.png` — Administrator incident listing.
+- `06(1)-admin-incident-details.png` — Incident details.
+- `06(2)-admin-incident-status-history.png` — Incident status history.
+- `07-employee-access-denied.png` — Unauthorized access restriction.
+- `08-database-migration-status.png` — Database migration verification.
+- `09(1)-database-status-history.png` and `09(2)-database-status-history.png` — Database status history evidence.
+- `Verifying database persistence evidence(1).png` and `Verifying database persistence evidence(2).png` — Database persistence evidence.
 
-### Data Management
-The system uses a relational MariaDB database to organize and maintain incident records. It applies data validation, foreign key constraints, and soft deletion to preserve incident records and their associated status history.
+
+## Troubleshooting
+
+| Problem                           | Solution                                                                           |
+|-----------------------------------|------------------------------------------------------------------------------------|
+| Missing `vendor/autoload.php`     | Run `composer install`.                                                            |
+| No application encryption key     | Create `.env` and run `php artisan key:generate`.                                  |
+| Database connection refused       | Start MariaDB/MySQL and verify the host and port.                                  |
+| Access denied for database user   | Check the local database credentials in `.env`.                                    |
+| Unknown database                  | Create `incident_monitoring_db` in your database service.                          |
+| Table not found                   | Run `php artisan migrate` and then `php artisan db:seed`.                          |
+| Vite manifest not found           | Run `npm install` and `npm run build`.                                             |
+| Configuration changes not applied | Run `php artisan config:clear`.                                                    |
+| Internal server error             | Inspect `storage/logs/laravel.log` locally. Do not publish sensitive log contents. |
 
 
-## Project Principle
+## Verification
 
-> The template provides the foundation. The business process defines the system. The students implement the solution.
+After installation, verify the following application functions:
 
----
+1. Log in using the demonstration MDRRMO Administrator account.
+2. Log in using the demonstration Barangay Employee account.
+3. Confirm that each role is redirected to its appropriate dashboard.
+4. Create a sample incident report as a Barangay Employee.
+5. View the incident report and verify its details.
+6. Confirm that employees can only access incidents belonging to their assigned Barangay.
+7. Test the permitted editing and deletion of incident reports.
+8. Update an incident status as an MDRRMO Administrator.
+9. Confirm that incident status changes and remarks are recorded in the incident update history.
+10. Verify that the incident workflow and database records are maintained correctly.
 
-**Incident Monitoring System**  
-A centralized platform for incident reporting, monitoring, and response coordination.
+Additional testing evidence is available in `documentation/test-matrix.md`.
+
+
+## Known Limitations
+
+- The application is intended for local academic demonstration and evaluation.
+- Demonstration accounts and sample records are intended for testing only.
+- Production deployment requires appropriate security configuration, secure credentials, and deployment-specific environment settings.
+
+
+## Acknowledgments
+
+- Laravel framework and its official documentation.
+- Composer and the PHP packages used by the application.
+- Node.js, npm, and Vite for frontend asset management.
+- The LeaveFlow Student Project Template, which provided the initial application foundation and was adapted for the Incident Monitoring System.
